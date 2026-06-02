@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSourceHub — Find Your First Contribution</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">&lt;/&gt;</div>
+      <span class="logo-text">Open<span>Source</span>Hub</span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-action" id="trigger-refresh" title="Force payload update">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Refresh
+      </button>
+      <button class="btn-action" id="trigger-saved-drawer" title="Toggle saved repositories viewport">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Saved
+        <span class="saved-badge" id="bookmark-counter-ui">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tagline">V3 REST Channel Layer · Live Aggregator</div>
+    <h1>Contribute to<br><em>open source</em><br>from day one.</h1>
+    <p class="hero-desc">Discover beginner-friendly infrastructure and projects filtered dynamically through API indexing metrics.</p>
+    <div class="search-container">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-field" placeholder="Query repositories, languages, contextual stack tokens..." autocomplete="off" />
+      <span class="search-hint">⌘K</span>
+    </div>
+  </section>
+
+  <div class="counters-bar">
+    <div class="counter-node">
+      <span class="counter-val" id="metric-total-repos"><span>—</span></span>
+      <div class="counter-lbl">indexed repositories</div>
+    </div>
+    <div class="counter-node">
+      <span class="counter-val" id="metric-total-issues"><span>—</span></span>
+      <div class="counter-lbl">resolvable issues</div>
+    </div>
+    <div class="counter-node">
+      <span class="counter-val" id="metric-total-langs"><span>—</span></span>
+      <div class="counter-lbl">core technologies</div>
+    </div>
+  </div>
+
+  <main>
+    <div class="filter-group-row">
+      <span class="filter-title">Topic Segment</span>
+      <div class="chips-pool" id="topic-runtime-chips">
+        <button class="interactive-chip active" data-topic-token="">All Domains</button>
+        <button class="interactive-chip" data-topic-token="web">Web System</button>
+        <button class="interactive-chip" data-topic-token="cli">CLI Utilities</button>
+        <button class="interactive-chip" data-topic-token="data">Data Engineering</button>
+        <button class="interactive-chip" data-topic-token="ai">AI / Learning Systems</button>
+        <button class="interactive-chip" data-topic-token="security">SecOps / Infra</button>
+        <button class="interactive-chip" data-topic-token="devtools">DevTools Engine</button>
+        <button class="interactive-chip" data-topic-token="docs">Documentation</button>
+      </div>
+      <select class="dropdown-sort" id="sorting-criteria-node">
+        <option value="stars">Rank: Popularity Stars</option>
+        <option value="updated">Rank: Fresh Updates</option>
+        <option value="issues">Rank: High Issue Volume</option>
+        <option value="forks">Rank: Derivative Forks</option>
+      </select>
+    </div>
+
+    <div class="filter-group-row" style="margin-top: -8px;">
+      <span class="filter-title">Language Focus</span>
+      <div class="chips-pool" id="language-runtime-chips">
+        <button class="interactive-chip active" data-lang-token="">All Ecosystems</button>
+        <button class="interactive-chip" data-lang-token="JavaScript">JavaScript</button>
+        <button class="interactive-chip" data-lang-token="Python">Python</button>
+        <button class="interactive-chip" data-lang-token="TypeScript">TypeScript</button>
+        <button class="interactive-chip" data-lang-token="Rust">Rust</button>
+        <button class="interactive-chip" data-lang-token="Go">Go Systems</button>
+        <button class="interactive-chip" data-lang-token="Ruby">Ruby Stack</button>
+      </div>
+    </div>
+
+    <div class="results-meta-stripe">
+      <div id="runtime-results-summary">Parsing downstream nodes...</div>
+    </div>
+
+    <div class="state-container" id="state-rendering-loading" style="display: block;">
+      <div class="spinner-element"></div>
+      <div class="state-message-sub">Interrogating remote GitHub core instances...</div>
+    </div>
+
+    <div class="state-container" id="state-rendering-error">
+      <div class="error-box-layout" id="error-output-terminal"></div>
+      <br/><br/>
+      <button class="interactive-chip" onclick="appEngine.reloadPayload()" style="margin: 0 auto;">Re-initialize Stream Connection</button>
+    </div>
+
+    <div class="state-container" id="state-rendering-empty">
+      <div style="font-size: 44px; margin-bottom: 16px;">🔍</div>
+      <div style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">Zero Matching Project Nodes</div>
+      <div class="state-message-sub">No repositories resolved for the selected parameters. Adjust query matrices.</div>
+    </div>
+
+    <div class="repos-display-grid" id="main-repositories-grid-root"></div>
+    <div class="pagination-bar" id="app-pagination-grid-root"></div>
+  </main>
+
+  <div class="drawer-scrim-overlay" id="app-drawer-mask-overlay"></div>
+  <div class="sliding-drawer-panel" id="app-bookmarks-drawer-panel">
+    <div class="drawer-header">
+      <div style="font-size: 16px; font-weight: 700; letter-spacing: -0.3px;">Monitored Repositories</div>
+      <button class="btn-icon-square" id="dismiss-saved-drawer" style="border: none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-main-contents" id="drawer-render-viewport-root">
+      <div class="state-message-sub" style="text-align: center; padding-top: 40px;">No records indexed internally. Map bookmarks on key repository nodes.</div>
+    </div>
+  </div>
+
+  <footer>
+    Distributed Engine Base Layer Framework · Powered by GitHub REST API V3 Core
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
