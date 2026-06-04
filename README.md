@@ -49,12 +49,6 @@ Since this is a static site, no build step is required.
 1. Clone or download the repository.
 2. Open `index.html` in a browser, or serve it with any static file server:
 
-```bash
-npx serve .
-# or
-python -m http.server 8080
-```
-
 > **Note:** The GitHub API has a rate limit of 60 unauthenticated requests/hour. To increase this limit, add a personal access token to `script.js`.
 
 ---
